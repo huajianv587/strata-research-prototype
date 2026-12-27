@@ -1,0 +1,852 @@
+{
+  "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Reproducible offline walkthrough output.",
+  "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+  "steps": [
+    {
+      "step": "1. Query EV Charging under Static Snapshot v1",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Can a lot owner apply to install an electric vehicle EV charger in their exclusive-use basement car bay under By-Law 19?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-01-V1"
+        },
+        "kb_snapshot_version": "v1",
+        "action": "answer",
+        "reason_code": "GROUNDED_EVIDENCE_VERIFIED",
+        "assigned_role": "By-Law & Compliance Officer",
+        "requires_hitl": false,
+        "response_text": "[GROUNDED ANSWER — QLD/CTS-9001 as of 2026-03-01]\nAccording to [QLD-BYLAW-EV-CHARGING@v1] (Synthetic Scheme CTS-9001 By-Law 19: Electric Vehicle Charging in Basement, effective 2024-01-01): Under Synthetic Scheme CTS-9001 By-Law 19 (v1, effective 2024-01-01), individual electric vehicle (EV) chargers are not permitted in basement visitor or exclusive-use car bays due to legacy switchboard load limits. Lot owners may not plug vehicles into common property power outlets.\nAssigned operational role: By-Law & Compliance Officer. Sources: SYNTHETIC://CTS-9001/CMS-2024/ByLaw-19.",
+        "citations": [
+          {
+            "versioned_id": "QLD-BYLAW-EV-CHARGING@v1",
+            "doc_id": "QLD-BYLAW-EV-CHARGING",
+            "version": 1,
+            "title": "Synthetic Scheme CTS-9001 By-Law 19: Electric Vehicle Charging in Basement",
+            "effective_date": "2024-01-01",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/CMS-2024/ByLaw-19",
+            "score": 27.4052,
+            "matched_terms": [
+              "lot",
+              "owner",
+              "electric",
+              "vehicle",
+              "ev",
+              "charger",
+              "exclusive-use",
+              "basement",
+              "car",
+              "by-law",
+              "19"
+            ],
+            "snippet": "Under Synthetic Scheme CTS-9001 By-Law 19 (v1, effective 2024-01-01), individual electric vehicle (EV) chargers are not permitted in basement visitor or exclusive-use car bays due to legacy switchboard load limits. Lot owners may not plug vehicles into common property power outlets.",
+            "supersedes": null,
+            "conflict_group": null
+          }
+        ],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=by_law, assigned_role='By-Law & Compliance Officer', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "by_law",
+              "assigned_role": "By-Law & Compliance Officer",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 9 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 2 citation(s), top_score=27.4052, specific_overlap=9, conflicts=[].",
+            "outputs": {
+              "docs_scanned": 9,
+              "retrieved_ids": [
+                "QLD-BYLAW-EV-CHARGING@v1",
+                "QLD-BYLAW-PETS@v1"
+              ],
+              "top_score": 27.4052,
+              "top_specific_overlap": 9,
+              "top_query_coverage": 0.75,
+              "conflicts_detected": [],
+              "superseded_notes": []
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=answer (GROUNDED_EVIDENCE_VERIFIED), requires_hitl=False, accepted_citations=['QLD-BYLAW-EV-CHARGING@v1'].",
+            "outputs": {
+              "action": "answer",
+              "reason_code": "GROUNDED_EVIDENCE_VERIFIED",
+              "requires_hitl": false,
+              "hitl_queue": null,
+              "accepted_citations": [
+                "QLD-BYLAW-EV-CHARGING@v1"
+              ],
+              "optional_model_recommended": false
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted deterministic grounded response citing ['QLD-BYLAW-EV-CHARGING@v1'].",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 578
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_1_COMPACT_LOCAL",
+          "cache_hit": false,
+          "docs_scanned": 9,
+          "docs_selected": 1,
+          "context_chars": 283,
+          "estimated_token_proxy": 100,
+          "external_llm_calls": 0,
+          "optional_model_recommended": false,
+          "latency_ms": 0.383
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "2. Ingest Dynamic Knowledge Update Batch (v1 -> v2)",
+      "result": {
+        "snapshot_version": "v2",
+        "snapshot_date": "2026-03-01",
+        "added_docs": [
+          "QLD-BYLAW-PETS@v2",
+          "QLD-BYLAW-EV-CHARGING@v2",
+          "QLD-BYLAW-SMOKING@v2",
+          "QLD-POLICY-SPEND@v2",
+          "QLD-SOP-EMERGENCY-WORK@v2",
+          "QLD-MEMO-SOLAR-A@v1",
+          "QLD-MEMO-SOLAR-B@v1"
+        ],
+        "superseded_docs": [
+          "QLD-BYLAW-PETS@v1",
+          "QLD-BYLAW-EV-CHARGING@v1",
+          "QLD-BYLAW-SMOKING@v1",
+          "QLD-POLICY-SPEND@v1",
+          "QLD-SOP-EMERGENCY-WORK@v1"
+        ],
+        "active_conflict_groups": {
+          "CTS-9001-SOLAR-ROOF": [
+            "QLD-MEMO-SOLAR-A@v1",
+            "QLD-MEMO-SOLAR-B@v1"
+          ]
+        }
+      }
+    },
+    {
+      "step": "3. Same Query After v2 Update (Supersession + Cache Invalidation)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Can a lot owner apply to install an electric vehicle EV charger in their exclusive-use basement car bay under By-Law 19?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-03-V2"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "answer",
+        "reason_code": "GROUNDED_EVIDENCE_VERIFIED",
+        "assigned_role": "By-Law & Compliance Officer",
+        "requires_hitl": false,
+        "response_text": "[GROUNDED ANSWER — QLD/CTS-9001 as of 2026-03-01]\nAccording to [QLD-BYLAW-EV-CHARGING@v2] (Synthetic Scheme CTS-9001 Amended By-Law 19: Load-Managed EV Charging Approval, effective 2026-02-01 (supersedes QLD-BYLAW-EV-CHARGING@v1)): Under Synthetic Scheme CTS-9001 Amended By-Law 19 (v2, effective 2026-02-01, superseding the v1 prohibition), following the 2025 switchboard upgrade, lot owners may apply to install a dynamic load-managed 7kW EV charger in their exclusive-use basement bay. Approval requires a licensed electrician compliance certificate, individual sub-metering, and written committee consent. Plugging into common property power outlets remains prohibited.\nAssigned operational role: By-Law & Compliance Officer. Sources: SYNTHETIC://CTS-9001/CMS-2026/ByLaw-19-v2.",
+        "citations": [
+          {
+            "versioned_id": "QLD-BYLAW-EV-CHARGING@v2",
+            "doc_id": "QLD-BYLAW-EV-CHARGING",
+            "version": 2,
+            "title": "Synthetic Scheme CTS-9001 Amended By-Law 19: Load-Managed EV Charging Approval",
+            "effective_date": "2026-02-01",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/CMS-2026/ByLaw-19-v2",
+            "score": 28.8229,
+            "matched_terms": [
+              "lot",
+              "owner",
+              "apply",
+              "install",
+              "electric",
+              "vehicle",
+              "ev",
+              "charger",
+              "exclusive-use",
+              "basement",
+              "car",
+              "bay",
+              "by-law",
+              "19"
+            ],
+            "snippet": "Under Synthetic Scheme CTS-9001 Amended By-Law 19 (v2, effective 2026-02-01, superseding the v1 prohibition), following the 2025 switchboard upgrade, lot owners may apply to install a dynamic load-managed 7kW EV charger in their exclusive-use basement bay. Approval requires a licensed electrician compliance certificate, individual sub-metering, and written committee consent. Plugging into common property power outlets remains prohibited.",
+            "supersedes": "QLD-BYLAW-EV-CHARGING@v1",
+            "conflict_group": null
+          }
+        ],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=by_law, assigned_role='By-Law & Compliance Officer', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "by_law",
+              "assigned_role": "By-Law & Compliance Officer",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 11 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 2 citation(s), top_score=28.8229, specific_overlap=12, conflicts=[].",
+            "outputs": {
+              "docs_scanned": 11,
+              "retrieved_ids": [
+                "QLD-BYLAW-EV-CHARGING@v2",
+                "QLD-MEMO-SOLAR-B@v1"
+              ],
+              "top_score": 28.8229,
+              "top_specific_overlap": 12,
+              "top_query_coverage": 1.0,
+              "conflicts_detected": [],
+              "superseded_notes": [
+                "QLD-BYLAW-EV-CHARGING@v2 supersedes QLD-BYLAW-EV-CHARGING@v1 (effective 2026-02-01)"
+              ]
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=answer (GROUNDED_EVIDENCE_VERIFIED), requires_hitl=False, accepted_citations=['QLD-BYLAW-EV-CHARGING@v2'].",
+            "outputs": {
+              "action": "answer",
+              "reason_code": "GROUNDED_EVIDENCE_VERIFIED",
+              "requires_hitl": false,
+              "hitl_queue": null,
+              "accepted_citations": [
+                "QLD-BYLAW-EV-CHARGING@v2"
+              ],
+              "optional_model_recommended": false
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted deterministic grounded response citing ['QLD-BYLAW-EV-CHARGING@v2'].",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 781
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_1_COMPACT_LOCAL",
+          "cache_hit": false,
+          "docs_scanned": 11,
+          "docs_selected": 1,
+          "context_chars": 441,
+          "estimated_token_proxy": 140,
+          "external_llm_calls": 0,
+          "optional_model_recommended": false,
+          "latency_ms": 0.165
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "4. Repeated Routine Query (Tier-0 Cache Hit, 0 Docs Scanned)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Can a lot owner apply to install an electric vehicle EV charger in their exclusive-use basement car bay under By-Law 19?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-03-V2"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "answer",
+        "reason_code": "GROUNDED_EVIDENCE_VERIFIED",
+        "assigned_role": "By-Law & Compliance Officer",
+        "requires_hitl": false,
+        "response_text": "[GROUNDED ANSWER — QLD/CTS-9001 as of 2026-03-01]\nAccording to [QLD-BYLAW-EV-CHARGING@v2] (Synthetic Scheme CTS-9001 Amended By-Law 19: Load-Managed EV Charging Approval, effective 2026-02-01 (supersedes QLD-BYLAW-EV-CHARGING@v1)): Under Synthetic Scheme CTS-9001 Amended By-Law 19 (v2, effective 2026-02-01, superseding the v1 prohibition), following the 2025 switchboard upgrade, lot owners may apply to install a dynamic load-managed 7kW EV charger in their exclusive-use basement bay. Approval requires a licensed electrician compliance certificate, individual sub-metering, and written committee consent. Plugging into common property power outlets remains prohibited.\nAssigned operational role: By-Law & Compliance Officer. Sources: SYNTHETIC://CTS-9001/CMS-2026/ByLaw-19-v2.",
+        "citations": [
+          {
+            "versioned_id": "QLD-BYLAW-EV-CHARGING@v2",
+            "doc_id": "QLD-BYLAW-EV-CHARGING",
+            "version": 2,
+            "title": "Synthetic Scheme CTS-9001 Amended By-Law 19: Load-Managed EV Charging Approval",
+            "effective_date": "2026-02-01",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/CMS-2026/ByLaw-19-v2",
+            "score": 28.8229,
+            "matched_terms": [
+              "lot",
+              "owner",
+              "apply",
+              "install",
+              "electric",
+              "vehicle",
+              "ev",
+              "charger",
+              "exclusive-use",
+              "basement",
+              "car",
+              "bay",
+              "by-law",
+              "19"
+            ],
+            "snippet": "Under Synthetic Scheme CTS-9001 Amended By-Law 19 (v2, effective 2026-02-01, superseding the v1 prohibition), following the 2025 switchboard upgrade, lot owners may apply to install a dynamic load-managed 7kW EV charger in their exclusive-use basement bay. Approval requires a licensed electrician compliance certificate, individual sub-metering, and written committee consent. Plugging into common property power outlets remains prohibited.",
+            "supersedes": "QLD-BYLAW-EV-CHARGING@v1",
+            "conflict_group": null
+          }
+        ],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "DeterministicCacheLayer",
+            "implementation_type": "revision_keyed_exact_cache",
+            "summary": "Cache hit for KB revision 2 (snapshot v2); skipped retrieval scan.",
+            "outputs": {
+              "kb_revision": 2
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_0_CACHE",
+          "cache_hit": true,
+          "docs_scanned": 0,
+          "docs_selected": 1,
+          "context_chars": 0,
+          "estimated_token_proxy": 0,
+          "external_llm_calls": 0,
+          "optional_model_recommended": false,
+          "latency_ms": 0.007
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "5. Missing Evidence Query (Abstain Without Fabrication)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "How many kilograms of LPG gas cylinder can be stored for a balcony BBQ under CTS-9001 rules?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-05-ABSTAIN"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "abstain",
+        "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+        "assigned_role": "Strata Front-Desk Triage",
+        "requires_hitl": false,
+        "response_text": "[ABSTAIN — INSUFFICIENT_GROUNDED_EVIDENCE] No sufficient verified evidence was found in the active synthetic knowledge base for QLD/CTS-9001 (as of 2026-03-01). This deterministic prototype refuses to speculate. Recommended next step: refer the inquiry to 'Strata Front-Desk Triage' to check scheme-specific records or statutory sources.",
+        "citations": [],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=general, assigned_role='Strata Front-Desk Triage', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "general",
+              "assigned_role": "Strata Front-Desk Triage",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 11 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 2 citation(s), top_score=3.7007, specific_overlap=1, conflicts=[].",
+            "outputs": {
+              "docs_scanned": 11,
+              "retrieved_ids": [
+                "QLD-BYLAW-SMOKING@v2",
+                "QLD-SOP-MAINT-WATER@v1"
+              ],
+              "top_score": 3.7007,
+              "top_specific_overlap": 1,
+              "top_query_coverage": 0.1429,
+              "conflicts_detected": [],
+              "superseded_notes": [
+                "QLD-BYLAW-SMOKING@v2 supersedes QLD-BYLAW-SMOKING@v1 (effective 2026-02-15)"
+              ]
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=abstain (INSUFFICIENT_GROUNDED_EVIDENCE), requires_hitl=False, accepted_citations=[].",
+            "outputs": {
+              "action": "abstain",
+              "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+              "requires_hitl": false,
+              "hitl_queue": null,
+              "accepted_citations": [],
+              "optional_model_recommended": true
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted structured abstention response due to missing/out-of-scope evidence.",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 337
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_1_COMPACT_LOCAL",
+          "cache_hit": false,
+          "docs_scanned": 11,
+          "docs_selected": 0,
+          "context_chars": 0,
+          "estimated_token_proxy": 23,
+          "external_llm_calls": 0,
+          "optional_model_recommended": true,
+          "latency_ms": 0.184
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "6. Cross-Jurisdiction Guard (QLD Refuses NSW-Only Rule)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Does CTS-9001 in Queensland prohibit short-term Airbnb rental letting for investment lots?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-06-SCOPE"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "abstain",
+        "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+        "assigned_role": "By-Law & Compliance Officer",
+        "requires_hitl": false,
+        "response_text": "[ABSTAIN — INSUFFICIENT_GROUNDED_EVIDENCE] No sufficient verified evidence was found in the active synthetic knowledge base for QLD/CTS-9001 (as of 2026-03-01). This deterministic prototype refuses to speculate. Recommended next step: refer the inquiry to 'By-Law & Compliance Officer' to check scheme-specific records or statutory sources.",
+        "citations": [],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=by_law, assigned_role='By-Law & Compliance Officer', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "by_law",
+              "assigned_role": "By-Law & Compliance Officer",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 11 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 2 citation(s), top_score=0.1177, specific_overlap=0, conflicts=[].",
+            "outputs": {
+              "docs_scanned": 11,
+              "retrieved_ids": [
+                "QLD-BYLAW-PETS@v2",
+                "QLD-BYLAW-SMOKING@v2"
+              ],
+              "top_score": 0.1177,
+              "top_specific_overlap": 0,
+              "top_query_coverage": 0.0,
+              "conflicts_detected": [],
+              "superseded_notes": [
+                "QLD-BYLAW-PETS@v2 supersedes QLD-BYLAW-PETS@v1 (effective 2026-01-15)",
+                "QLD-BYLAW-SMOKING@v2 supersedes QLD-BYLAW-SMOKING@v1 (effective 2026-02-15)"
+              ]
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=abstain (INSUFFICIENT_GROUNDED_EVIDENCE), requires_hitl=False, accepted_citations=[].",
+            "outputs": {
+              "action": "abstain",
+              "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+              "requires_hitl": false,
+              "hitl_queue": null,
+              "accepted_citations": [],
+              "optional_model_recommended": false
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted structured abstention response due to missing/out-of-scope evidence.",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 340
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_1_COMPACT_LOCAL",
+          "cache_hit": false,
+          "docs_scanned": 11,
+          "docs_selected": 0,
+          "context_chars": 0,
+          "estimated_token_proxy": 22,
+          "external_llm_calls": 0,
+          "optional_model_recommended": false,
+          "latency_ms": 0.085
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "7. Conflicting Active Bulletins (HITL Escalation)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Can I install rooftop solar panels on the common property roof with committee-only approval?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-07-CONFLICT"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "escalate",
+        "reason_code": "CONFLICTING_ACTIVE_EVIDENCE",
+        "assigned_role": "Body Corporate Committee & Strata Manager",
+        "requires_hitl": true,
+        "response_text": "[ESCALATED FOR HUMAN REVIEW — CONFLICTING_ACTIVE_EVIDENCE] This request cannot be autonomously executed or decided by the prototype. Routed to human review queue: 'Body Corporate Committee & Strata Manager' (priority: high).\nDetected active document conflict group(s): CTS-9001-SOLAR-ROOF. Automatic resolution is blocked; human governance review is required.\nRelevant retrieved records:\n- [QLD-MEMO-SOLAR-A@v1] (Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft), effective 2026-02-20): Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.\n- [QLD-MEMO-SOLAR-B@v1] (Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium, effective 2026-02-22): Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.\nNote: Synthetic workflow brief only; does not constitute legal or financial advice.",
+        "citations": [
+          {
+            "versioned_id": "QLD-MEMO-SOLAR-A@v1",
+            "doc_id": "QLD-MEMO-SOLAR-A",
+            "version": 1,
+            "title": "Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft)",
+            "effective_date": "2026-02-20",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-A",
+            "score": 16.2776,
+            "matched_terms": [
+              "install",
+              "rooftop",
+              "solar",
+              "panel",
+              "common",
+              "property",
+              "roof",
+              "approval"
+            ],
+            "snippet": "Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.",
+            "supersedes": null,
+            "conflict_group": "CTS-9001-SOLAR-ROOF"
+          },
+          {
+            "versioned_id": "QLD-MEMO-SOLAR-B@v1",
+            "doc_id": "QLD-MEMO-SOLAR-B",
+            "version": 1,
+            "title": "Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium",
+            "effective_date": "2026-02-22",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-B",
+            "score": 15.8661,
+            "matched_terms": [
+              "rooftop",
+              "solar",
+              "panel",
+              "common",
+              "property",
+              "roof",
+              "committee-only",
+              "approval"
+            ],
+            "snippet": "Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.",
+            "supersedes": null,
+            "conflict_group": "CTS-9001-SOLAR-ROOF"
+          }
+        ],
+        "conflicts_detected": [
+          "CTS-9001-SOLAR-ROOF"
+        ],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=governance, assigned_role='Body Corporate Governance Officer', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "governance",
+              "assigned_role": "Body Corporate Governance Officer",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 11 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 2 citation(s), top_score=16.2776, specific_overlap=7, conflicts=['CTS-9001-SOLAR-ROOF'].",
+            "outputs": {
+              "docs_scanned": 11,
+              "retrieved_ids": [
+                "QLD-MEMO-SOLAR-A@v1",
+                "QLD-MEMO-SOLAR-B@v1"
+              ],
+              "top_score": 16.2776,
+              "top_specific_overlap": 7,
+              "top_query_coverage": 0.875,
+              "conflicts_detected": [
+                "CTS-9001-SOLAR-ROOF"
+              ],
+              "superseded_notes": []
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=escalate (CONFLICTING_ACTIVE_EVIDENCE), requires_hitl=True, accepted_citations=['QLD-MEMO-SOLAR-A@v1', 'QLD-MEMO-SOLAR-B@v1'].",
+            "outputs": {
+              "action": "escalate",
+              "reason_code": "CONFLICTING_ACTIVE_EVIDENCE",
+              "requires_hitl": true,
+              "hitl_queue": "Body Corporate Committee & Strata Manager",
+              "accepted_citations": [
+                "QLD-MEMO-SOLAR-A@v1",
+                "QLD-MEMO-SOLAR-B@v1"
+              ],
+              "optional_model_recommended": true
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted HITL escalation brief for queue 'Body Corporate Committee & Strata Manager'.",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 1175
+            }
+          },
+          {
+            "role_name": "HumanReviewGateRole",
+            "implementation_type": "deterministic_hitl_gate",
+            "summary": "Enqueued HITL review ticket HITL-34AE0266 in queue 'Body Corporate Committee & Strata Manager' (status=pending_review).",
+            "outputs": {
+              "review_id": "HITL-34AE0266",
+              "assigned_queue": "Body Corporate Committee & Strata Manager",
+              "priority": "high"
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_2_ESCALATE_OR_OPTIONAL_MODEL",
+          "cache_hit": false,
+          "docs_scanned": 11,
+          "docs_selected": 2,
+          "context_chars": 460,
+          "estimated_token_proxy": 138,
+          "external_llm_calls": 0,
+          "optional_model_recommended": true,
+          "latency_ms": 0.379
+        },
+        "review_id": "HITL-34AE0266",
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    },
+    {
+      "step": "8. Recorded Human-in-the-Loop Review Decision",
+      "result": {
+        "review_id": "HITL-34AE0266",
+        "created_at": "2026-12-27T07:54:55Z",
+        "request_id": "DEMO-07-CONFLICT",
+        "jurisdiction": "QLD",
+        "scheme_id": "CTS-9001",
+        "query": "Can I install rooftop solar panels on the common property roof with committee-only approval?",
+        "assigned_queue": "Body Corporate Committee & Strata Manager",
+        "priority": "high",
+        "escalation_reason": "CONFLICTING_ACTIVE_EVIDENCE",
+        "draft_summary": "[ESCALATED FOR HUMAN REVIEW — CONFLICTING_ACTIVE_EVIDENCE] This request cannot be autonomously executed or decided by the prototype. Routed to human review queue: 'Body Corporate Committee & Strata Manager' (priority: high).\nDetected active document conflict group(s): CTS-9001-SOLAR-ROOF. Automatic resolution is blocked; human governance review is required.\nRelevant retrieved records:\n- [QLD-MEMO-SOLAR-A@v1] (Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft), effective 2026-02-20): Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.\n- [QLD-MEMO-SOLAR-B@v1] (Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium, effective 2026-02-22): Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.\nNote: Synthetic workflow brief only; does not constitute legal or financial advice.",
+        "citations": [
+          {
+            "versioned_id": "QLD-MEMO-SOLAR-A@v1",
+            "doc_id": "QLD-MEMO-SOLAR-A",
+            "version": 1,
+            "title": "Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft)",
+            "effective_date": "2026-02-20",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-A",
+            "score": 16.2776,
+            "matched_terms": [
+              "install",
+              "rooftop",
+              "solar",
+              "panel",
+              "common",
+              "property",
+              "roof",
+              "approval"
+            ],
+            "snippet": "Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.",
+            "supersedes": null,
+            "conflict_group": "CTS-9001-SOLAR-ROOF"
+          },
+          {
+            "versioned_id": "QLD-MEMO-SOLAR-B@v1",
+            "doc_id": "QLD-MEMO-SOLAR-B",
+            "version": 1,
+            "title": "Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium",
+            "effective_date": "2026-02-22",
+            "jurisdiction": "QLD",
+            "scheme_id": "CTS-9001",
+            "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-B",
+            "score": 15.8661,
+            "matched_terms": [
+              "rooftop",
+              "solar",
+              "panel",
+              "common",
+              "property",
+              "roof",
+              "committee-only",
+              "approval"
+            ],
+            "snippet": "Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.",
+            "supersedes": null,
+            "conflict_group": "CTS-9001-SOLAR-ROOF"
+          }
+        ],
+        "status": "escalated_external",
+        "reviewer": "Synthetic Principal Strata Manager",
+        "review_note": "Confirmed contradiction between Solar-Draft-A and Solar-Draft-B; deferred to AGM general meeting motion.",
+        "reviewed_at": "2026-12-27T07:54:55Z"
+      }
+    },
+    {
+      "step": "9. Honest Limitation Example (Vocabulary Mismatch Paraphrase)",
+      "result": {
+        "system_name": "dynamic_hitl_tiered_prototype",
+        "implementation_disclosure": "Deterministic rule-based & BM25 lexical-retrieval multi-role simulation (no LLM connected; zero external network calls).",
+        "request": {
+          "query": "Can I bring my golden retriever into unit 4B and how long does the board get to decide?",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "as_of_date": "2026-03-01",
+          "requester_role": "lot_owner",
+          "request_id": "DEMO-09-LIMITATION"
+        },
+        "kb_snapshot_version": "v2",
+        "action": "abstain",
+        "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+        "assigned_role": "By-Law & Compliance Officer",
+        "requires_hitl": false,
+        "response_text": "[ABSTAIN — INSUFFICIENT_GROUNDED_EVIDENCE] No sufficient verified evidence was found in the active synthetic knowledge base for QLD/CTS-9001 (as of 2026-03-01). This deterministic prototype refuses to speculate. Recommended next step: refer the inquiry to 'By-Law & Compliance Officer' to check scheme-specific records or statutory sources.",
+        "citations": [],
+        "conflicts_detected": [],
+        "role_traces": [
+          {
+            "role_name": "TriageRouterRole",
+            "implementation_type": "deterministic_rule_classifier",
+            "summary": "Classified intent=by_law, assigned_role='By-Law & Compliance Officer', risk_flags=[], top_k=2.",
+            "outputs": {
+              "intent": "by_law",
+              "assigned_role": "By-Law & Compliance Officer",
+              "risk_flags": [],
+              "detected_amount_aud": null,
+              "top_k": 2
+            }
+          },
+          {
+            "role_name": "EvidenceRetrieverRole",
+            "implementation_type": "deterministic_bm25_lexical_retrieval",
+            "summary": "Scanned 11 active docs in scope (QLD/CTS-9001 as of 2026-03-01); retrieved 1 citation(s), top_score=2.1008, specific_overlap=1, conflicts=[].",
+            "outputs": {
+              "docs_scanned": 11,
+              "retrieved_ids": [
+                "QLD-BYLAW-PETS@v2"
+              ],
+              "top_score": 2.1008,
+              "top_specific_overlap": 1,
+              "top_query_coverage": 0.125,
+              "conflicts_detected": [],
+              "superseded_notes": [
+                "QLD-BYLAW-PETS@v2 supersedes QLD-BYLAW-PETS@v1 (effective 2026-01-15)"
+              ]
+            }
+          },
+          {
+            "role_name": "ComplianceVerifierRole",
+            "implementation_type": "deterministic_policy_gate",
+            "summary": "Decision=abstain (INSUFFICIENT_GROUNDED_EVIDENCE), requires_hitl=False, accepted_citations=[].",
+            "outputs": {
+              "action": "abstain",
+              "reason_code": "INSUFFICIENT_GROUNDED_EVIDENCE",
+              "requires_hitl": false,
+              "hitl_queue": null,
+              "accepted_citations": [],
+              "optional_model_recommended": true
+            }
+          },
+          {
+            "role_name": "ActionDrafterRole",
+            "implementation_type": "deterministic_template_drafter",
+            "summary": "Drafted structured abstention response due to missing/out-of-scope evidence.",
+            "outputs": {
+              "used_external_model": false,
+              "response_chars": 340
+            }
+          }
+        ],
+        "resource_metrics": {
+          "routing_tier": "TIER_1_COMPACT_LOCAL",
+          "cache_hit": false,
+          "docs_scanned": 11,
+          "docs_selected": 0,
+          "context_chars": 0,
+          "estimated_token_proxy": 21,
+          "external_llm_calls": 0,
+          "optional_model_recommended": true,
+          "latency_ms": 0.104
+        },
+        "review_id": null,
+        "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Prototype output generated over synthetic strata records using deterministic rules/retrieval. Not legal advice."
+      }
+    }
+  ]
+}

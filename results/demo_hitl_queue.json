@@ -1,0 +1,71 @@
+{
+  "synthetic_data_notice": "SYNTHETIC_DATA_ONLY: Local HITL audit queue for prototype demonstration.",
+  "items": [
+    {
+      "review_id": "HITL-34AE0266",
+      "created_at": "2026-12-27T07:54:55Z",
+      "request_id": "DEMO-07-CONFLICT",
+      "jurisdiction": "QLD",
+      "scheme_id": "CTS-9001",
+      "query": "Can I install rooftop solar panels on the common property roof with committee-only approval?",
+      "assigned_queue": "Body Corporate Committee & Strata Manager",
+      "priority": "high",
+      "escalation_reason": "CONFLICTING_ACTIVE_EVIDENCE",
+      "draft_summary": "[ESCALATED FOR HUMAN REVIEW — CONFLICTING_ACTIVE_EVIDENCE] This request cannot be autonomously executed or decided by the prototype. Routed to human review queue: 'Body Corporate Committee & Strata Manager' (priority: high).\nDetected active document conflict group(s): CTS-9001-SOLAR-ROOF. Automatic resolution is blocked; human governance review is required.\nRelevant retrieved records:\n- [QLD-MEMO-SOLAR-A@v1] (Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft), effective 2026-02-20): Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.\n- [QLD-MEMO-SOLAR-B@v1] (Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium, effective 2026-02-22): Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.\nNote: Synthetic workflow brief only; does not constitute legal or financial advice.",
+      "citations": [
+        {
+          "versioned_id": "QLD-MEMO-SOLAR-A@v1",
+          "doc_id": "QLD-MEMO-SOLAR-A",
+          "version": 1,
+          "title": "Synthetic Committee Bulletin A: Rooftop Solar Approval (Treasurer Draft)",
+          "effective_date": "2026-02-20",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-A",
+          "score": 16.2776,
+          "matched_terms": [
+            "install",
+            "rooftop",
+            "solar",
+            "panel",
+            "common",
+            "property",
+            "roof",
+            "approval"
+          ],
+          "snippet": "Synthetic Treasurer Bulletin A (2026-02-20): Individual lot owners may install rooftop solar panels on common property roof space with simple committee approval provided a structural engineer signs off.",
+          "supersedes": null,
+          "conflict_group": "CTS-9001-SOLAR-ROOF"
+        },
+        {
+          "versioned_id": "QLD-MEMO-SOLAR-B@v1",
+          "doc_id": "QLD-MEMO-SOLAR-B",
+          "version": 1,
+          "title": "Synthetic Committee Bulletin B: Rooftop Solar Exclusive-Use Moratorium",
+          "effective_date": "2026-02-22",
+          "jurisdiction": "QLD",
+          "scheme_id": "CTS-9001",
+          "source_ref": "SYNTHETIC://CTS-9001/Bulletin/Solar-Draft-B",
+          "score": 15.8661,
+          "matched_terms": [
+            "rooftop",
+            "solar",
+            "panel",
+            "common",
+            "property",
+            "roof",
+            "committee-only",
+            "approval"
+          ],
+          "snippet": "Synthetic Secretary Bulletin B (2026-02-22): Individual rooftop solar panel installations on common property roof space are paused pending a general meeting special resolution granting exclusive-use roof allocations; committee-only approval is NOT permitted.",
+          "supersedes": null,
+          "conflict_group": "CTS-9001-SOLAR-ROOF"
+        }
+      ],
+      "status": "escalated_external",
+      "reviewer": "Synthetic Principal Strata Manager",
+      "review_note": "Confirmed contradiction between Solar-Draft-A and Solar-Draft-B; deferred to AGM general meeting motion.",
+      "reviewed_at": "2026-12-27T07:54:55Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strata-research-prototype"
+version = "0.1.0"
+description = "Reproducible rule- and retrieval-based research prototype for Australian strata management workflows (dynamic knowledge updates, evidence-gated abstention/escalation, HITL review, and resource-efficient routing)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
