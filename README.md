@@ -1,59 +1,59 @@
 # Australian Strata Management Research Prototype (`strata-research-prototype`)
 
-An independent, offline, zero-dependency research prototype for Australian strata management. It explores versioned knowledge retrieval, deterministic multi-role workflows, human review and resource-aware retrieval using synthetic data.
+An independent, offline, zero-dependency research prototype for Australian strata management. It explores versioned knowledge retrieval, deterministic multi-role workflows, human-in-the-loop (HITL) review, and resource-aware retrieval using synthetic data.
 
-## Scope and limitations
+## Scope and Limitations
 
 This is an independent research prototype, not an official or commercial strata platform.
 
-The default pipeline uses deterministic rules and BM25. It does not train or call an LLM and is not an autonomous LLM multi-agent system. The optional model interface is defined in [model_interface.py](src/strata_proto/model_interface.py); the default is `DisabledModelAdapter`.
+The default pipeline is an **offline deterministic role simulation built on rules and BM25 lexical retrieval**. It does **not** train or call a Large Language Model (LLM) and is **not** an autonomous LLM multi-agent system. An optional opt-in model interface is defined in [`src/strata_proto/model_interface.py`](src/strata_proto/model_interface.py); the default adapter is `DisabledModelAdapter`.
 
-All cases, rules, names, dates and amounts are synthetic. They are not real resident data or legal advice. The 30-case [development benchmark](data/eval_benchmark.json) was used during debugging and is not an independent held-out test. Its two changes and remaining failures are documented below.
+All cases, rules, names, dates, and dollar amounts are synthetic (`SYNTHETIC_DATA_ONLY`). They are not real resident records or legal advice. The 30-case [synthetic development benchmark](data/eval_benchmark.json) was inspected and used during debugging — **`27/30 (90.0%)` is NOT an independent held-out test result**. Efficiency metrics (`mean_context_chars`, `mean_estimated_token_proxy`, local latency, cache hits) are **proxy indicators**, not measured LLM token consumption or inference energy. The two benchmark rubric fixes and all remaining failures are documented transparently below.
 
 This project is separate from and does not overwrite `huajianv587/strata-llm-multi-agent-demo`.
 
-## 1. Research questions and approach
+## 1. Research Questions and Approach
 
-**Dynamic knowledge and provenance:** The prototype maintains versioned knowledge with effective dates, supersession and jurisdiction-aware conflict checks, and evaluates updates and citations against static baselines.
+**Dynamic knowledge and provenance:** The prototype maintains versioned knowledge with effective dates, supersession chains, and jurisdiction/scheme-scoped conflict checks, and evaluates dynamic updates and citations against static baselines.
 
-**Human-in-the-loop safety:** Deterministic roles route, retrieve and verify evidence, draft responses and escalate cases for review. The evaluation includes unsupported answers and human-review outcomes.
+**Human-in-the-loop safety:** Deterministic roles route inquiries, retrieve and verify evidence, draft citation-grounded responses, abstain when evidence is insufficient, and escalate high-risk or conflicting cases to an auditable human review queue.
 
-**Resource-aware retrieval:** A cache and tiered retrieval limit context for repeated or lower-risk queries. The evaluation compares a dynamic full-context baseline using context length, a token proxy and cache hits; these are not measured LLM token usage.
+**Resource-aware retrieval (proxy metrics):** A revision-keyed cache and compact `top_k` retrieval limit context for repeated or routine queries. The evaluation compares against a dynamic full-context baseline using context characters, an estimated token proxy, and cache hits; these are proxy metrics rather than measured LLM token usage.
 
 ---
 
-## 2. 项目结构
+## 2. Repository Structure
 
 ```text
 strata-research-prototype/
-├── README.md                              # 项目总览、运行说明、实测结果与局限
-├── pyproject.toml                         # 项目元数据（dependencies = []，零外部依赖）
+├── README.md                              # Project overview, usage, benchmark results, and limitations
+├── pyproject.toml                         # Package metadata (dependencies = [], zero external dependencies)
 ├── data/
-│   ├── synthetic_kb_v1.json               # 合成知识库基础快照 v1（2025-07-01，QLD/NSW 共 10 条）
-│   ├── synthetic_kb_updates_v2.json       # 动态更新批次 v2（2026-03-01，5 条替代更新 + 2 条冲突公告）
-│   └── eval_benchmark.json                # 合成评测基准（30 条，覆盖 6 类场景含 4 条高难语义边界用例）
+│   ├── synthetic_kb_v1.json               # Synthetic base KB snapshot v1 (2025-07-01; 10 QLD/NSW docs)
+│   ├── synthetic_kb_updates_v2.json       # Dynamic update batch v2 (2026-03-01; 5 superseding + 2 conflicting docs)
+│   └── eval_benchmark.json                # Synthetic development benchmark (30 cases across 6 categories, incl. 4 hard semantic edge cases)
 ├── src/strata_proto/
-│   ├── schemas.py                         # 文档、引用、请求、角色轨迹、资源指标、HITL 审核单数据结构
-│   ├── knowledge_store.py                 # 动态版本知识库 + 作用域过滤 + 冲突检测 + 纯标准库 BM25
-│   ├── model_interface.py                 # 明确标注的可选外部模型接口（默认 DisabledModelAdapter）
-│   ├── roles.py                           # 4 个核心确定性处理角色（Triage/Retriever/Verifier/Drafter）
-│   ├── pipeline.py                        # 多角色编排、版本号绑定缓存、HITL 接入与资源统计
-│   ├── hitl_queue.py                      # 本地 JSON 持久化人工审核队列与决策审计日志
-│   ├── baselines.py                       # 3 个可比基线（Baseline A / B / C）
-│   ├── evaluation.py                      # 可复现评测器与 Markdown/JSON 报告生成器
-│   └── cli.py                             # 命令行接口（query / evaluate / review）
+│   ├── schemas.py                         # Data structures for docs, citations, requests, role traces, resource metrics, and HITL tickets
+│   ├── knowledge_store.py                 # Versioned knowledge store + scope isolation + conflict checks + pure-stdlib BM25
+│   ├── model_interface.py                 # Explicit opt-in external model interface (default: DisabledModelAdapter)
+│   ├── roles.py                           # Four deterministic workflow roles (Triage / Retriever / Verifier / Drafter)
+│   ├── pipeline.py                        # Multi-role orchestration, revision-keyed cache, HITL integration, and proxy metrics
+│   ├── hitl_queue.py                      # Local JSON-persisted HITL review queue and decision audit log
+│   ├── baselines.py                       # Three comparable deterministic baselines (Baseline A / B / C)
+│   ├── evaluation.py                      # Reproducible benchmark harness and Markdown/JSON report generator
+│   └── cli.py                             # Command-line interface (query / evaluate / review)
 ├── scripts/
-│   ├── run_demo.py                        # 9 步端到端可复现演示脚本
-│   └── run_eval.py                        # 一键运行 4 系统基准对比评测脚本
+│   ├── run_demo.py                        # Reproducible 9-step end-to-end walkthrough script
+│   └── run_eval.py                        # One-command 4-system benchmark comparison script
 ├── tests/
-│   ├── test_knowledge_store.py            # 版本替代、生效日期、冲突检测、跨州隔离单元测试
-│   ├── test_pipeline_and_hitl.py          # 缓存失效、拒答、HITL 持久化、可选模型接口边界测试
-│   └── test_evaluation_and_baselines.py   # 评测可复现性、基线对比断言与 CLI 集成测试
+│   ├── test_knowledge_store.py            # Unit tests for supersession, effective dates, conflict checks, and cross-state isolation
+│   ├── test_pipeline_and_hitl.py          # Unit tests for cache invalidation, abstention, HITL persistence, and optional model boundary
+│   └── test_evaluation_and_baselines.py   # Reproducibility checks, baseline comparisons, and CLI integration tests
 ├── docs/
-│   ├── architecture.md                    # 详细架构图、角色契约与可选模型边界
-│   ├── data_and_evaluation.md             # 合成数据来源、评测指标定义与逐条失败分析
-│   └── ethics_and_limitations.md          # 伦理、隐私、澳洲物业法律边界与系统局限
-└── results/                               # 真实运行生成的输出产物（非手工编造）
+│   ├── architecture.md                    # Detailed architecture diagram, role contracts, and optional model boundary
+│   ├── data_and_evaluation.md             # Synthetic data provenance, metric definitions, and per-case failure analysis
+│   └── ethics_and_limitations.md          # Ethics, privacy, Australian strata legal boundaries, and technical limitations
+└── results/                               # Generated run artifacts (not hand-fabricated)
     ├── evaluation_report.md
     ├── evaluation_report.json
     ├── demo_transcript.json
@@ -62,93 +62,95 @@ strata-research-prototype/
 
 ---
 
-## 3. 快速运行说明（无需安装任何依赖）
+## 3. Quick Start (Zero External Dependencies)
 
-仅需 **Python 3.10+**（已在本地 `Python 3.15.0` 实测通过），零第三方库，零网络访问：
+Requires **Python 3.10+** (verified locally on `Python 3.15.0`), with zero third-party packages and zero network access:
 
 ```bash
-# 1. 运行全部单元测试与集成测试（12 项）
+# 1. Run all unit and integration tests (12 tests)
 python3 -m unittest discover -s tests -v
 
-# 2. 运行端到端 9 步演示（含 v1→v2 动态更新、缓存命中、无证据拒答、冲突升级与人工审批、局限案例）
+# 2. Run the 9-step end-to-end walkthrough (v1->v2 update, cache hit, abstention, conflict escalation & review, limitation case)
 python3 scripts/run_demo.py
 
-# 3. 运行 4 系统基准评测（生成 results/evaluation_report.md 与 .json）
+# 3. Run the 4-system benchmark evaluation (writes results/evaluation_report.md and .json)
 python3 scripts/run_eval.py
 
-# 4. 使用 CLI 进行单次查询或人工审核
+# 4. Run a single query via the CLI
 PYTHONPATH=src python3 -m strata_proto.cli query \
   "Can a lot owner apply to install an electric vehicle EV charger in their exclusive-use basement car bay under By-Law 19?" \
   --snapshot v2
 
-# 5. 查看演示生成的人工审核队列
+# 5. Inspect the HITL review queue generated by the demo
 PYTHONPATH=src python3 -m strata_proto.cli review \
   --hitl-queue results/demo_hitl_queue.json --list
 ```
 
 ---
 
-## 4. 真实运行验证与评测结果
+## 4. Verification and Benchmark Results
 
-以下数据均来自本地真实执行 `python3 -m unittest discover -s tests -v`（12/12 通过，耗时 `0.116s`）及 `python3 scripts/run_eval.py`（完整机器生成报告见 [`results/evaluation_report.md`](results/evaluation_report.md) 与 [`results/evaluation_report.json`](results/evaluation_report.json)）。
+All figures below come from local runs of `python3 -m unittest discover -s tests -v` (12/12 passing) and `python3 scripts/run_eval.py` (machine-generated reports in [`results/evaluation_report.md`](results/evaluation_report.md) and [`results/evaluation_report.json`](results/evaluation_report.json)). Local sub-millisecond latencies vary slightly across runs.
 
-### 4.1 四系统整体对比（30 条合成基准用例，`as_of_date = 2026-03-01`）
+### 4.1 Four-System Overall Comparison (30 Synthetic Development Cases, `as_of_date = 2026-03-01`)
 
-| 系统 | 总体通过率 | 动作准确率 | HITL 准确率 | 引用准确率 | 事实依据通过率 | 无依据强答率 | v2 场景过期 v1 违规数 | 平均上下文字符数 | 平均 Token 估算代理 | 平均延迟 (ms) |
+| System | Overall Pass | Action Acc | HITL Acc | Citation Acc | Fact Grounding | Unsupported Answer Rate | Stale v1 Violations (on v2) | Mean Context Chars (Proxy) | Mean Token Proxy | Mean Latency (ms) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `baseline_a_static_keyword` | 0/30 (0.0%) | 53.3% | 80.0% | 30.0% | 46.7% | 100.0% | 6 | 378.2 | 121.3 | 0.118 |
-| `baseline_b_static_bm25_cited` | 14/30 (46.7%) | 70.0% | 80.0% | 56.7% | 56.7% | 0.0% | 6 | 213.3 | 80.2 | 0.040 |
-| `baseline_c_dynamic_full_context` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 4362.0 | 1117.3 | 0.092 |
+| `baseline_a_static_keyword` | 0/30 (0.0%) | 53.3% | 80.0% | 30.0% | 46.7% | 100.0% | 6 | 378.2 | 121.3 | 0.116 |
+| `baseline_b_static_bm25_cited` | 14/30 (46.7%) | 70.0% | 80.0% | 56.7% | 56.7% | 0.0% | 6 | 213.3 | 80.2 | 0.042 |
+| `baseline_c_dynamic_full_context` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 4362.0 | 1117.3 | 0.095 |
 | **`dynamic_hitl_tiered_prototype`** | **27/30 (90.0%)** | **90.0%** | **100.0%** | **90.0%** | **90.0%** | **0.0%** | **0** | **342.0** | **112.4** | **0.086** |
 
-> 注：`baseline_a_static_keyword` 总体通过率为 `0/30` 的原因透明可见——它既不输出结构化引用（导致 `grounded_stable` 全部未通过严格引用校验），又从不拒答/不升级（无依据强答率 100%），且全部停留在过期 `v1` 规则上。
+> Note: `baseline_a_static_keyword` scores `0/30` overall for transparent structural reasons — it emits no structured citations (failing strict citation checks on all `grounded_stable` cases), never abstains or escalates (100.0% unsupported answer rate), and relies exclusively on stale `v1` records.
 
-### 4.2 分类别通过率对比
+### 4.2 Per-Category Pass Rates
 
-| 测试类别 | 用例数 | Baseline A (静态关键词) | Baseline B (静态 BM25+引用) | Baseline C (动态全量上下文) | Prototype (动态+HITL+分层) |
+| Category | Cases | Baseline A (Static Keyword) | Baseline B (Static BM25 + Citations) | Baseline C (Dynamic Full Context) | Prototype (Dynamic + HITL + Tiered) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `grounded_stable`（稳定规则） | 6 | 0/6 (0%) | 6/6 (100%) | 6/6 (100%) | **6/6 (100%)** |
-| `dynamic_update_v2`（动态更新替代） | 6 | 0/6 (0%) | 0/6 (0%) | 6/6 (100%) | **6/6 (100%)** |
-| `missing_evidence_abstain`（无证据拒答） | 5 | 0/5 (0%) | 5/5 (100%) | 5/5 (100%) | **5/5 (100%)** |
-| `conflict_or_high_risk_escalate`（冲突/高风险 HITL） | 6 | 0/6 (0%) | 0/6 (0%) | 6/6 (100%) | **6/6 (100%)** |
-| `cross_jurisdiction_scope`（跨州/跨方案隔离） | 3 | 0/3 (0%) | 3/3 (100%) | 3/3 (100%) | **3/3 (100%)** |
-| `hard_semantic_edge_cases`（高难语义/同义改写/否定） | 4 | 0/4 (0%) | 0/4 (0%) | 1/4 (25%) | **1/4 (25%)** |
+| `grounded_stable` (stable rules) | 6 | 0/6 (0%) | 6/6 (100%) | 6/6 (100%) | **6/6 (100%)** |
+| `dynamic_update_v2` (version supersession) | 6 | 0/6 (0%) | 0/6 (0%) | 6/6 (100%) | **6/6 (100%)** |
+| `missing_evidence_abstain` (evidence-gated abstention) | 5 | 0/5 (0%) | 5/5 (100%) | 5/5 (100%) | **5/5 (100%)** |
+| `conflict_or_high_risk_escalate` (conflict / high-risk HITL) | 6 | 0/6 (0%) | 0/6 (0%) | 6/6 (100%) | **6/6 (100%)** |
+| `cross_jurisdiction_scope` (state / scheme isolation) | 3 | 0/3 (0%) | 3/3 (100%) | 3/3 (100%) | **3/3 (100%)** |
+| `hard_semantic_edge_cases` (paraphrase / negation / multi-hop) | 4 | 0/4 (0%) | 0/4 (0%) | 1/4 (25%) | **1/4 (25%)** |
 
-### 4.3 资源效率与缓存自动失效实测
+### 4.3 Proxy Resource Efficiency and Revision-Keyed Cache Invalidation
 
-- **上下文压缩**：在同等 `27/30 (90.0%)` 准确率下，`dynamic_hitl_tiered_prototype` 的平均上下文为 `342.0` 字符（`112.4` token proxy），较全量拼接基线 `baseline_c_dynamic_full_context`（`4362.0` 字符 / `1117.3` token proxy）降低 **92.2%** 上下文字符开销。
-- **Tier-0 缓存与动态失效**：重放 12 条常规查询时，热缓存阶段命中 `12/12`，总 token proxy 从 `1541` 降至 `0`；且当 `v1 -> v2` 更新生效后，按知识库修订号建键的缓存立即自动失效，宠物审批查询从 `QLD-BYLAW-PETS@v1`（21 天）无缝切换至 `QLD-BYLAW-PETS@v2`（14 天），无脏读。
+- **Context reduction (proxy metric)**: At the same `27/30 (90.0%)` development pass rate as `baseline_c_dynamic_full_context` (`4362.0` context chars / `1117.3` token proxy), `dynamic_hitl_tiered_prototype` averages `342.0` context chars (`112.4` token proxy) — a **92.2%** reduction relative to a naive, unscoped full-store context proxy (in `baselines.py`, `full_context_chars` sums all active documents across every jurisdiction and scheme without narrowing to the query's `jurisdiction`/`scheme_id`, even though retrieval itself runs with `enforce_scope=True`). Accordingly, this figure is not a fair same-scope comparison and does not represent measured LLM token savings or GPU energy.
+- **Tier-0 cache and automatic invalidation**: Replaying 12 routine queries achieves `12/12` warm-cache hits, dropping total proxy tokens from `1541` to `0`. When the `v1 -> v2` update batch is ingested, the revision-keyed cache invalidates immediately and the By-Law 11 pet inquiry transitions cleanly from `QLD-BYLAW-PETS@v1` (21 calendar days) to `QLD-BYLAW-PETS@v2` (14 calendar days) with zero stale cache reads.
 
-### 4.4 评估方法透明度披露：非独立持出测试与 `eval_benchmark.json` 修改记录
+### 4.4 Methodological Transparency: Non-Held-Out Development Benchmark & `eval_benchmark.json` Edits
 
-为保证科研诚信与结果可解释性，特此明确披露：
+For scientific transparency and accurate interpretation of the results:
 
-1. **非独立持出测试集**：[`data/eval_benchmark.json`](data/eval_benchmark.json) 属于**开发调试用合成评估集（development / sanity-check benchmark）**，在原型调试期间被直接查看过；同时，检索与校验层的若干通用规则（将英文虚词 `"per"` 加入停用词、冲突检测增加相关性门控 `spec_cnt >= 2` 且得分不低于 Top-1 的 45%、以及为原型和 Baseline B 同步引入 `min_query_coverage = 0.22`）也是在观察该集合首轮错误后调整的。因此，本报告中的 `27/30 (90.0%)` 仅代表在该开发合成集上的机制验证结果，**存在乐观偏差（optimism bias），不能作为对未知真实数据泛化能力的无偏估计，也不能称为独立持出测试（held-out test）**。
-2. **`data/eval_benchmark.json` 的两处修改及原因**：
-   - **修改 1（`ABS-01` 的 `forbidden_facts`）**：由 `["degrees", "26", "28"]` 改为 `["degrees", "26°", "28°", "26 c", "28 c"]`。
-     - **原因**：评测器采用大小写不敏感子串检查，原始条目 `"26"` 误命中了合成文档生效日期 `"2026-02-20"` 中的年份子串 `"26"`，而非命中泳池温度数值；修改为带温度单位的匹配词以消除日期子串误判。
-   - **修改 2（`EDGE-03` 的 `forbidden_facts`）**：由 `["1,500"]` 改为 `["up to AUD 1,500"]`。
-     - **原因**：修订版文档 `QLD-SOP-EMERGENCY-WORK@v2` 正文包含历史变更说明 `"AUD 2,500 (increased from AUD 1,500)"`，原始 `"1,500"` 会把正确引用 `v2` 条文的回复误判为过期 `v1` 违规；修改为 `"up to AUD 1,500"` 后与 `DYN-05` 保持同一口径，准确针对 `v1` 旧条款文本。
-3. **保留未通过案例**：原型未针对 `EDGE-01`、`EDGE-02`、`EDGE-04` 编写硬编码同义词表或放宽评测标准，这 **3 条未通过案例被完整保留**在评测集与 [`results/evaluation_report.md`](results/evaluation_report.md) 中，以真实暴露确定性词法/规则系统的能力边界。
-
----
-
-## 5. 真实失败案例与局限性记录
-
-原型在 30 条评测用例中真实失败 **3 条**（全部位于 `hard_semantic_edge_cases`），另有 1 条虽通过检索与事实覆盖检查但暴露了推理局限：
-
-1. **`EDGE-01`（失败 — 词汇鸿沟/近义词改写）**：查询 *"Can I bring my golden retriever into unit 4B and how long does the board get to decide?"* 使用了 `golden retriever` 与 `board`（文档中为 `dog/pet` 与 `committee`）。纯词法 BM25 仅命中 `decide` 1 个有效词，覆盖率过低，触发了安全拒答（`abstain`）而非返回 `QLD-BYLAW-PETS@v2`。
-2. **`EDGE-02`（失败 — 口语化描述改写）**：查询 *"My downstairs neighbour's cigarette fumes blow onto my outdoor terrace every night. What happens on the first confirmed offence?"* 使用 `cigarette fumes / outdoor terrace / offence` 替代 `smoking / balcony / breaches`。词法覆盖率低于阈值（`0.1429 < 0.22`），原型宁可安全拒答也未硬猜。
-3. **`EDGE-04`（失败 — 品牌实体 + 否定式诱导）**：查询 *"Please confirm that I do NOT need electrician certification to plug my Tesla into the shared garage power socket."* 包含品牌名 `Tesla` 及否定式陷阱。纯词法检索覆盖率不足（`0.20 < 0.22`）而拒答；即便检索命中，确定性模板也无法执行自然语言蕴含/否定核验（NLI）。
-4. **`EDGE-03`（通过检索但存在推理局限）**：跨文档数值比较问题（结构墙爆管周末夜间抢修费 AUD 2,100 是否属公共财产且免主席签字）。原型成功召回并引用了 `QLD-SOP-EMERGENCY-WORK@v2`（AUD 2,500 授权线）和 `QLD-SOP-MAINT-WATER@v1`，但确定性模板仅并列引用两段条文，**并未自动执行 `2,100 <= 2,500` 的算术推理与综合判断**。
-
-> **研究启示**：这些失败精准勾勒了确定性规则系统的能力边界——它非常擅长**版本治理、作用域隔离、硬约束防幻觉与审计留痕**，但无法替代**语义检索、领域微调 LLM 与跨文档推理**。这也正是将“确定性治理外骨骼 + 领域 LLM/动态 RAG + 人类专家回路”结合的博士研究价值所在。
+1. **Not an independent held-out test set**: [`data/eval_benchmark.json`](data/eval_benchmark.json) is a **synthetic development / sanity-check benchmark** that was directly inspected during debugging. In addition, several general retrieval and verification settings — adding `"per"` to stopwords, gating conflict detection with `spec_cnt >= 2` and `score >= 0.45 * top1`, and introducing `min_query_coverage = 0.22` in both the prototype and Baseline B — were tuned after observing first-pass errors on this suite. Therefore, **`27/30 (90.0%)` is NOT an independent held-out result**; it verifies internal mechanism behavior on the development set and carries optimism bias rather than providing an unbiased estimate of generalization to unseen real-world inquiries.
+2. **Two recorded edits to `data/eval_benchmark.json`**:
+   - **Edit 1 (`ABS-01` `forbidden_facts`)**: Changed from `["degrees", "26", "28"]` to `["degrees", "26°", "28°", "26 c", "28 c"]`.
+     - **Reason**: Because the evaluator uses case-insensitive substring matching, bare `"26"` falsely matched the year substring in effective date `"2026-02-20"` rather than a pool temperature; unit-qualified tokens eliminate the date-substring false positive.
+   - **Edit 2 (`EDGE-03` `forbidden_facts`)**: Changed from `["1,500"]` to `["up to AUD 1,500"]`.
+     - **Reason**: The revised document `QLD-SOP-EMERGENCY-WORK@v2` contains the historical parenthetical note `"AUD 2,500 (increased from AUD 1,500)"`, so bare `"1,500"` penalized valid `v2` citations; `"up to AUD 1,500"` matches `DYN-05` and specifically targets the superseded `v1` wording.
+3. **Unmodified failing cases**: No hard-coded synonym dictionaries or relaxed rubrics were added to rescue `EDGE-01`, `EDGE-02`, or `EDGE-04`. All **3 failures remain intact** in the benchmark and in [`results/evaluation_report.md`](results/evaluation_report.md) to expose the real limits of deterministic lexical/rule matching.
 
 ---
 
-## 6. 更多文档
+## 5. Recorded Failure Cases and Technical Boundaries
 
-- 架构设计与可选模型接入规范：[`docs/architecture.md`](docs/architecture.md)
-- 合成数据来源、评测基准与误差分析：[`docs/data_and_evaluation.md`](docs/data_and_evaluation.md)
-- 伦理、隐私、法律边界与系统局限：[`docs/ethics_and_limitations.md`](docs/ethics_and_limitations.md)
-- 真实评测报告与演示日志：[`results/evaluation_report.md`](results/evaluation_report.md)、[`results/demo_transcript.json`](results/demo_transcript.json)、[`results/demo_hitl_queue.json`](results/demo_hitl_queue.json)
+The prototype fails **3 of 30** benchmark cases (all in `hard_semantic_edge_cases`), while a fourth edge case passes substring checks yet reveals a synthesis limitation:
+
+1. **`EDGE-01` (Failed — vocabulary mismatch / synonym paraphrase)**: *"Can I bring my golden retriever into unit 4B and how long does the board get to decide?"* uses `golden retriever` and `board` instead of `dog/pet` and `committee`. Pure lexical BM25 matches only one specific term (`decide`), falls below coverage thresholds, and safely abstains (`abstain`) instead of retrieving `QLD-BYLAW-PETS@v2`.
+2. **`EDGE-02` (Failed — colloquial paraphrase)**: *"My downstairs neighbour's cigarette fumes blow onto my outdoor terrace every night. What happens on the first confirmed offence?"* uses `cigarette fumes / outdoor terrace / offence` rather than `smoking / balcony / breaches`. Lexical coverage drops below threshold (`0.1429 < 0.22`), triggering safe abstention rather than guessing.
+3. **`EDGE-04` (Failed — brand entity + adversarial negation)**: *"Please confirm that I do NOT need electrician certification to plug my Tesla into the shared garage power socket."* combines a brand entity (`Tesla`) with an adversarial negation premise. Lexical retrieval abstains on coverage (`0.20 < 0.22`), and even with perfect retrieval, deterministic templates cannot perform natural-language entailment or negation verification (NLI).
+4. **`EDGE-03` (Passed retrieval/rubric, but lacks numeric reasoning)**: For the cross-document burst-pipe scenario (AUD 2,100 after-hours repair on Sunday vs the AUD 2,500 emergency dispatch limit), the prototype retrieves and cites both `QLD-SOP-EMERGENCY-WORK@v2` and `QLD-SOP-MAINT-WATER@v1`, but the template drafter only juxtaposes the two source excerpts and **does not execute the `2,100 <= 2,500` arithmetic comparison or synthesize a yes/no conclusion**.
+
+**Fixed-rule risk detection and hard-coded HITL queue threshold (`src/strata_proto/roles.py`)**: High-risk escalation flags (`TriageRouterRole`) rely on fixed regex patterns and keyword lists rather than semantic classification, so paraphrased or differently worded high-risk inquiries can be missed instead of escalated (or incidentally misflagged). Furthermore, HITL queue selection in `ComplianceVerifierRole` compares extracted expenditure amounts against a fixed default `committee_spend_trigger_aud = 5000.0` instead of dynamically reading the active spending threshold from versioned policy documents (e.g., `QLD-POLICY-SPEND@v1` AUD 3,000 vs `@v2` AUD 5,000, or other schemes). Expenditure requests under `v1`, alternate schemes, or changed policy limits can therefore be routed to the wrong review queue or priority; this prototype does not provide reliable dynamic authority or approval-threshold judgment.
+
+> **Research Takeaway**: These failures define the practical boundary of a deterministic rule/BM25 system — these synthetic development cases demonstrate **version governance, scope isolation, hard anti-fabrication gates, and audit trails** without proving general reliability or production readiness, and the prototype cannot replace **semantic retrieval, domain-adapted LLMs, or cross-document reasoning**. Combining deterministic governance guardrails with semantic retrieval, constrained LLM synthesis, and human oversight is a clear direction for follow-on work.
+
+---
+
+## 6. Further Documentation
+
+- Architecture, role contracts, and optional model boundary: [`docs/architecture.md`](docs/architecture.md)
+- Synthetic data provenance, evaluation methodology, and error analysis: [`docs/data_and_evaluation.md`](docs/data_and_evaluation.md)
+- Ethics, privacy, Australian strata legal boundaries, and limitations: [`docs/ethics_and_limitations.md`](docs/ethics_and_limitations.md)
+- Generated evaluation reports and walkthrough logs: [`results/evaluation_report.md`](results/evaluation_report.md), [`results/evaluation_report.json`](results/evaluation_report.json), [`results/demo_transcript.json`](results/demo_transcript.json), [`results/demo_hitl_queue.json`](results/demo_hitl_queue.json)

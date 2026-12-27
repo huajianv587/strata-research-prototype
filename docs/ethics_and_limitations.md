@@ -1,33 +1,34 @@
-# 伦理、法律边界与研究局限（Ethics, Governance & Limitations）
+# Ethics, Governance Boundaries, and System Limitations
 
-## 1. 澳大利亚物业管理场景的伦理与合规边界
+## 1. Ethical and Compliance Boundaries in Australian Strata Management
 
-1. **非法律与非财务建议（No Legal / Financial Advice）**
-   - 澳大利亚分层物业管理受各州独立立法约束（例如昆士兰州的 *Body Corporate and Community Management Act 1997 (QLD)* 及其附属模块、新南威尔士州的 *Strata Schemes Management Act 2015 (NSW)* 等），且每个物业方案（Community Titles Scheme / Strata Plan）还拥有独立注册的社区管理声明（CMS）与附则（By-Laws）。
-   - 本原型仅提供基于**合成研究文档**的流程演示，所有输出均明确标注非法律建议；遇到仲裁（QCAT/NCAT/VCAT）、诉讼或正式法律解释请求时，策略闸门会强制阻断自动回答并转交人类负责人及持牌法律顾问。
+1. **No Legal or Financial Advice**
+   - Australian strata management is governed by state-specific legislation (for example, Queensland's *Body Corporate and Community Management Act 1997 (QLD)* and its regulation modules, and New South Wales's *Strata Schemes Management Act 2015 (NSW)*), and each scheme also registers its own Community Management Statement (CMS) and by-laws.
+   - This prototype operates exclusively on **synthetic research documents** and marks every output as not legal advice. Inquiries involving tribunal proceedings (QCAT, NCAT, VCAT), litigation, or formal legal interpretation are blocked from automated answering by the policy gate and escalated to a principal strata manager or licensed legal counsel.
 
-2. **责任归属与人工最终决策权（Human Accountability）**
-   - 涉及资金支出批准、罚息减免、正式违约通知（Contravention Notice）、保险免赔额分摊争议或治理文件冲突时，系统无权自主执行决定，必须进入 `HITLReviewQueue` 由具备法定权限的物业经理或委员会成员审签，并留存审核人、时间与理由审计记录。
+2. **Human Accountability and Final Decision Authority**
+   - For high-impact actions — including expenditure approvals, penalty interest waivers, formal contravention notices, insurance excess allocation disputes, and conflicting governance bulletins — the prototype has no authority to act autonomously. It enqueues tickets in `HITLReviewQueue` for authorized strata managers or committee members to review and sign off, recording reviewer identity, timestamp, and rationale for auditability.
 
-3. **隐私保护与数据最小化（Privacy & Offline-by-Default）**
-   - 本原型不使用真实业主姓名、单元门牌、账单、通信记录或行业专有数据。
-   - 默认完全离线运行，不向任何外部服务器发送数据，不创建或读取外部 API 密钥。若未来接入真实业主数据与外部 LLM，必须满足澳大利亚《隐私法》（*Privacy Act 1988 (Cth)* / APPs）对个人信息脱敏、数据驻留与访问控制的要求。
-
----
-
-## 2. 本原型的诚实技术局限
-
-1. **无真实大语言模型与语义理解能力**：当前内核为规则 + BM25 词法匹配，面对口语改写（`EDGE-01`、`EDGE-02`）、品牌实体指代（`EDGE-04`）和否定/条件推理时表现脆弱。
-2. **缺乏多文档综合算术与逻辑推理**：如 `EDGE-03` 所示，模板起草器只能拼接并引用多份条款原文，不能像受控 LLM 推理层或符号规则求解器那样直接完成跨条款数值比较与条件演绎。
-3. **冲突检测依赖显式标注**：当前冲突检测依赖文档元数据中的 `conflict_group` 字段，尚未实现从非结构化会议纪要与历史附则中自动抽取隐含语义矛盾（NLI / 矛盾检测模型是重要后续研究课题）。
-4. **合成基准规模有限且非独立持出测试**：30 条合成评测用例与 17 条版本文档足以验证机制正确性与消融趋势，但不能代表真实澳大利亚物业公司数万份扫描 PDF、历史会议纪要、多模态维修照片与跨年账务表格的复杂噪声分布。此外，[`data/eval_benchmark.json`](../data/eval_benchmark.json) 在开发调试阶段曾被查看并修正过两处子串评测规则（`ABS-01` 与 `EDGE-03`），部分通用阈值亦在观察首轮误差后调整，因此该评测集**不是独立持出测试集（NOT an independent held-out test set）**，存在开发集过拟合/乐观偏差风险；后续正式研究需建立严格隔离、由第三方物业从业者盲审标注的独立测试集。
-5. **资源效率指标为代理指标**：`estimated_token_proxy` 与本地毫秒延迟仅用于相对对比，并非真实 GPU 能耗（Wh / CO₂e）或实际 LLM 推理吞吐测量。
+3. **Privacy and Data Minimization (Offline-by-Default)**
+   - The repository contains zero real resident names, lot addresses, financial ledgers, correspondence, or proprietary agency records.
+   - By default, execution is 100% offline with zero network calls and no external API keys. Any future deployment involving real resident records and external models would require compliance with the Australian *Privacy Act 1988 (Cth)* and the Australian Privacy Principles (APPs), including PII redaction, data residency controls, and strict access management.
 
 ---
 
-## 3. 面向博士研究的后续演进方向
+## 2. Honest Technical Limitations
 
-本原型为进入真实博士研究提供了可复现的基线骨架与安全外骨骼，后续可扩展至：
-- **混合检索与领域语义表示**：以本原型的版本图谱与作用域隔离为硬约束，在召回层引入稠密向量检索、时序知识图谱（Temporal KG）与冲突 NLI 检测，解决 `EDGE-01/02/04` 暴露的词汇鸿沟与矛盾自动发现问题。
-- **受限 LLM 合成与可验证忠实度**：通过 `OptionalModelAdapter` 对比开源中小参数模型（如 7B/8B 领域微调模型）与闭源大模型在相同引用上下文下的忠实度、幻觉率与能耗-精度帕累托前沿。
-- **真实人机协作评估**：与持牌物业经理开展人工评估实验，衡量 HITL 简报是否真正缩短工单处理时间并降低合规风险，同时防止人类审核者产生“自动化偏见（Automation Bias）”。
+1. **No Real LLM or Semantic Understanding**: The built-in pipeline uses deterministic rules and BM25 lexical matching. It fails on colloquial paraphrases (`EDGE-01`, `EDGE-02`), brand-name entity references (`EDGE-04`), and negation/conditional premises.
+2. **No Multi-Document Arithmetic or Logical Synthesis**: As demonstrated by `EDGE-03`, the template drafter concatenates verified source excerpts rather than executing cross-document arithmetic comparisons or conditional deduction (such as verifying `2,100 <= 2,500` to synthesize a direct operational determination).
+3. **Conflict Detection Relies on Explicit Metadata**: Active conflict detection depends on the explicit `conflict_group` tag in document metadata. The prototype does not automatically detect latent semantic contradictions across unstructured meeting minutes, historical by-laws, or ad hoc committee emails (automated contradiction / NLI detection remains open research).
+4. **Small Synthetic Scale and Non-Held-Out Development Benchmark**: Thirty synthetic queries and 17 versioned documents are sufficient to test mechanism correctness and ablation behavior, but do not capture the scale or noise of real Australian strata archives (tens of thousands of scanned PDFs, multi-year minutes, maintenance photos, and financial tables). Furthermore, [`data/eval_benchmark.json`](../data/eval_benchmark.json) was inspected during debugging with two rubric corrections (`ABS-01` and `EDGE-03`) and threshold tuning after observing first-pass errors. It is **NOT an independent held-out test set** and carries development-set optimism bias; rigorous follow-up evaluation requires a strictly isolated, blind-annotated held-out test set built with domain practitioners.
+5. **Resource Metrics Are Proxy Indicators**: `mean_context_chars`, `mean_estimated_token_proxy`, and local millisecond latency are relative proxy indicators only. They do not measure actual LLM token consumption, GPU energy (Wh / CO₂e), or real inference throughput.
+
+---
+
+## 3. Future Research Directions
+
+This prototype provides a reproducible deterministic baseline and governance wrapper that future research can extend along three concrete axes:
+
+- **Hybrid Retrieval and Domain Semantics**: Retain version resolution, effective-date filtering, and jurisdiction/scheme isolation as hard upstream constraints while introducing dense/hybrid retrieval, temporal knowledge graphs, and NLI-based contradiction detection to address vocabulary mismatch (`EDGE-01`, `EDGE-02`, `EDGE-04`) and unlabelled conflicts.
+- **Constrained LLM Synthesis and Verifiable Faithfulness**: Use the `OptionalModelAdapter` boundary to evaluate open-weight domain-adapted models (e.g., 7B–8B parameter models) against larger hosted models under identical verified citation contexts, measuring faithfulness, hallucination rate, and measured compute/energy-versus-accuracy trade-offs.
+- **Empirical Human-in-the-Loop Evaluation**: Conduct controlled user studies with licensed strata managers to test whether citation-grounded HITL briefs actually reduce handling time and compliance errors while mitigating reviewer automation bias.

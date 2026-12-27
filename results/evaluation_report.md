@@ -1,6 +1,6 @@
 # Evaluation Report (Synthetic Australian Strata Benchmark)
 
-> **Disclosure**: All evaluated systems are deterministic Python rule/BM25 implementations run offline over explicitly synthetic Australian strata records. No LLM was trained or invoked during this evaluation. Note: This 30-case synthetic suite is a development benchmark that was inspected and adjusted during debugging, NOT an independent held-out test set.
+> **Disclosure**: All evaluated systems are deterministic Python rule/BM25 implementations run offline over explicitly synthetic Australian strata records. No LLM was trained or invoked during this evaluation. Note: This 30-case synthetic suite is a development benchmark that was inspected and adjusted during debugging, NOT an independent held-out test set. Efficiency metrics (context chars, token proxy, local latency) are proxy indicators, not measured LLM token usage or inference energy.
 
 - Benchmark ID: `synthetic-au-strata-eval-v1`
 - Evaluation date (`as_of_date`): `2026-03-01`
@@ -10,10 +10,10 @@
 
 | System | Overall Pass | Action Acc | HITL Acc | Citation Acc | Fact Grounding | Unsupported Answer Rate | Stale v1 Violations (on v2) | Mean Context Chars | Mean Token Proxy | Mean Latency (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `baseline_a_static_keyword` | 0/30 (0.0%) | 53.3% | 80.0% | 30.0% | 46.7% | 100.0% | 6 | 378.2 | 121.3 | 0.117 |
-| `baseline_b_static_bm25_cited` | 14/30 (46.7%) | 70.0% | 80.0% | 56.7% | 56.7% | 0.0% | 6 | 213.3 | 80.2 | 0.043 |
-| `baseline_c_dynamic_full_context` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 4362.0 | 1117.3 | 0.09 |
-| `dynamic_hitl_tiered_prototype` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 342.0 | 112.4 | 0.081 |
+| `baseline_a_static_keyword` | 0/30 (0.0%) | 53.3% | 80.0% | 30.0% | 46.7% | 100.0% | 6 | 378.2 | 121.3 | 0.116 |
+| `baseline_b_static_bm25_cited` | 14/30 (46.7%) | 70.0% | 80.0% | 56.7% | 56.7% | 0.0% | 6 | 213.3 | 80.2 | 0.042 |
+| `baseline_c_dynamic_full_context` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 4362.0 | 1117.3 | 0.095 |
+| `dynamic_hitl_tiered_prototype` | 27/30 (90.0%) | 90.0% | 100.0% | 90.0% | 90.0% | 0.0% | 0 | 342.0 | 112.4 | 0.086 |
 
 ## 2. Per-Category Pass Rates
 

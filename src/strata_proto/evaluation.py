@@ -348,7 +348,9 @@ def run_benchmark(data_dir: str | Path) -> dict[str, Any]:
             "run offline over explicitly synthetic Australian strata records. "
             "No LLM was trained or invoked during this evaluation. "
             "Note: This 30-case synthetic suite is a development benchmark that was "
-            "inspected and adjusted during debugging, NOT an independent held-out test set."
+            "inspected and adjusted during debugging, NOT an independent held-out test set. "
+            "Efficiency metrics (context chars, token proxy, local latency) are proxy "
+            "indicators, not measured LLM token usage or inference energy."
         ),
         "systems": system_reports,
         "cache_and_invalidation_check": {
