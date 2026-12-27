@@ -1,26 +1,24 @@
 # Australian Strata Management Research Prototype (`strata-research-prototype`)
 
-一个独立、零外部依赖、完全离线可复现的澳大利亚分层物业管理（Australian Strata Management）研究原型，用于展示与昆士兰大学（The University of Queensland, UQ）博士研究项目 **[Revolutionise Australian Strata Management with Large Language Models](https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/revolutionise-australian-strata-management-large-language-models)**（School of EECS, Prof. Hongzhi Yin & Dr. Tong Chen, ARC Linkage Project）在问题建模与工程方法上的契合。
+An independent, offline, zero-dependency research prototype for Australian strata management. It explores versioned knowledge retrieval, deterministic multi-role workflows, human review and resource-aware retrieval using synthetic data.
 
-> **重要边界与诚实声明（Scope & Honesty Disclosure）**
-> 1. **非学校系统复现**：本项目是独立构建的个人研究原型，与 UQ 或其行业合作方无隶属关系，不声称复现官方系统或任何商业物业平台。
-> 2. **未训练基础模型、默认无真实 LLM**：当前可运行内核全部由**确定性规则、版本感知知识库与纯标准库 BM25 词法检索**组成，属于**规则与多角色工作流模拟（Deterministic Rule/Retrieval Workflow Simulation）**，**不是**大语言模型，也**不是**自主 LLM 多智能体系统。代码通过 [`model_interface.py`](src/strata_proto/model_interface.py) 预留了明确标注的可选外部模型接入接口（默认关闭 `DisabledModelAdapter`，零联网请求、零密钥）。
-> 3. **纯合成数据与非独立持出评估声明（`SYNTHETIC_DATA_ONLY` & Development Benchmark Disclosure）**：所有物业方案编号（如 `CTS-9001`、`SP-4040`）、附则条款（By-Laws）、审批额度、日期与评测问题均为人工构造的合成研究数据，**不包含**任何真实生产数据、真实业主隐私或权威法律条文原文，不构成法律或财务建议。此外，[`data/eval_benchmark.json`](data/eval_benchmark.json) **在原型调试过程中被查看且修改过，不能称为独立持出测试集（NOT an independent held-out test set）**；下文第 4.4 节完整披露了评测集的两处具体修改、调参上下文及保留的未通过案例。
-> 4. **与既有仓库完全独立**：本项目独立创建于当前目录，保留并完全不覆盖公开仓库 `huajianv587/strata-llm-multi-agent-demo`。
+## Scope and limitations
 
----
+This is an independent research prototype, not an official or commercial strata platform.
 
-## 1. 与 UQ 博士方向的对齐关系
+The default pipeline uses deterministic rules and BM25. It does not train or call an LLM and is not an autonomous LLM multi-agent system. The optional model interface is defined in [model_interface.py](src/strata_proto/model_interface.py); the default is `DisabledModelAdapter`.
 
-UQ 官方项目说明聚焦澳大利亚 350 万+ 分层物业管理面临的运营成本上升、人才短缺与低自动化痛点，重点包含四个方向：通用物业基础模型（Universal Strata Foundation Model）、**动态知识整合（Dynamic Knowledge Integration）**、**人机协作多智能体/多角色系统（Human-in-the-Loop Multi-Agent Systems）**及**资源与能效优化（Resource Efficiency Optimization）**。
+All cases, rules, names, dates and amounts are synthetic. They are not real resident data or legal advice. The 30-case [development benchmark](data/eval_benchmark.json) was used during debugging and is not an independent held-out test. Its two changes and remaining failures are documented below.
 
-本原型将后三项落地为清晰、可量化、可复现的研究子问题（并将“基础模型能力缺口”通过诚实的失败案例量化呈现）：
+This project is separate from and does not overwrite `huajianv587/strata-llm-multi-agent-demo`.
 
-| 研究维度 | 本原型提出的研究问题 | 确定性原型实现机制 | 可比较基线 / 验证指标 |
-| :--- | :--- | :--- | :--- |
-| **RQ1: 动态知识整合与来源溯源** | 如何在物业附则/委员会决议发生变更时避免引用过期规则，并强制输出可验证版本引用？ | `DynamicKnowledgeStore` 维护 `doc_id@vX` 版本链、`effective_date`、`supersedes` 替代关系、州/方案作用域隔离与 `conflict_group` 冲突检测 | 对比静态 `v1` 基线（A/B），测量 `dynamic_update_v2` 准确率与 `stale_v1_violations` |
-| **RQ2: 人机协作多角色分工与安全拒答/升级** | 如何通过职责分离与证据门槛，确保无证据时拒答（Abstain），高风险/冲突/越界法律咨询时升级人工审核（HITL）？ | 5 个显式确定性角色阶段（分诊路由 → 作用域检索 → 合规与证据校验 → 模板起草 → 人工审核队列 `HITLReviewQueue`） | 测量 `unsupported_answer_rate`、`HITL accuracy`、持久化审核审计记录 |
-| **RQ3: 资源效率与分层路由** | 如何在不牺牲溯源准确率的前提下压缩上下文占用与检索开销？ | Tier-0（按知识库修订版本号建键的精确缓存，知识更新自动失效）+ Tier-1（紧凑 `top_k=2/3` 检索）+ Tier-2（仅在冲突/高风险时升级或建议调用可选模型） | 对比全量上下文基线 `baseline_c_dynamic_full_context`，测量 `mean_context_chars`、`token_proxy` 与缓存命中率 |
+## 1. Research questions and approach
+
+**Dynamic knowledge and provenance:** The prototype maintains versioned knowledge with effective dates, supersession and jurisdiction-aware conflict checks, and evaluates updates and citations against static baselines.
+
+**Human-in-the-loop safety:** Deterministic roles route, retrieve and verify evidence, draft responses and escalate cases for review. The evaluation includes unsupported answers and human-review outcomes.
+
+**Resource-aware retrieval:** A cache and tiered retrieval limit context for repeated or lower-risk queries. The evaluation compares a dynamic full-context baseline using context length, a token proxy and cache hits; these are not measured LLM token usage.
 
 ---
 
